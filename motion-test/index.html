@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>GSAP Motion Test</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b12;overflow:hidden;font-family:system-ui,"Noto Sans Arabic",sans-serif}
+  #stage{position:relative;width:1280px;height:720px;margin:0 auto;background:radial-gradient(circle at 30% 20%,#1d1b3a,#0b0b12 70%)}
+  .dot{position:absolute;top:340px;left:0;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#ffb347,#ff5e62);opacity:0}
+  #title{position:absolute;top:150px;width:100%;text-align:center;color:#fff;font-size:84px;font-weight:800;opacity:0}
+  #sub{position:absolute;top:260px;width:100%;text-align:center;color:#b7b4d6;font-size:34px;opacity:0}
+  #bar{position:absolute;bottom:90px;left:240px;width:800px;height:8px;background:#26244a;border-radius:4px;overflow:hidden}
+  #fill{height:100%;width:100%;background:#ffb347;transform-origin:right center;transform:scaleX(0)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="title">اختبار الموشن جرافيك</div>
+  <div id="sub">GSAP + Timeline + Stagger</div>
+  <div id="dots"></div>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+  const dots = document.getElementById('dots');
+  for (let i = 0; i < 8; i++) { const d = document.createElement('div'); d.className = 'dot'; dots.appendChild(d); }
+
+  const tl = gsap.timeline({ paused: true, defaults: { duration: 0.6, ease: "power3.out" } });
+  tl.addLabel("intro", 0)
+    .fromTo("#title", { y: 60, opacity: 0 }, { y: 0, opacity: 1 }, "intro")
+    .fromTo("#sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1 }, "<0.25")
+    .addLabel("dots", "+=0.1")
+    .fromTo(".dot", { x: 1100, scale: 0, opacity: 0 },
+      { x: (i) => 140 + i * 130, scale: 1, opacity: 1, stagger: 0.1, ease: "back.out(1.7)" }, "dots")
+    .to(".dot", { y: -40, duration: 0.4, stagger: { each: 0.05, yoyo: true, repeat: 1 }, ease: "sine.inOut" }, "dots+=1.0")
+    .to("#fill", { scaleX: 1, duration: 2.2, ease: "none" }, 0);
+
+  window.__tl = tl;
+  window.__seek = (t) => { tl.time(t); return tl.time(); };
+</script>
+</body>
+</html>
