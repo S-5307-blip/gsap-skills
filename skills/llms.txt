@@ -37,3 +37,7 @@ gsap-performance
 gsap-frameworks
   Vue, Svelte, and other frameworks: lifecycle, when to create/kill tweens and ScrollTriggers, scoping selectors, cleanup on unmount.
   Triggers: Vue, Svelte, Nuxt, SvelteKit, framework, lifecycle, onMounted, onUnmounted.
+
+cinematic-motion-studio
+  Production workflow for cinematic ads and story scenes: character and environment continuity, storyboard manifests, Hyperframes review, GSAP timelines, Remotion rendering, Arabic overlays, and MP4 export.
+  Triggers: cinematic ad, animated commercial, 3D storyboard, character consistency, environment consistency, story scenes, Remotion video, GSAP video, Hyperframes, Arabic motion, MP4 export.

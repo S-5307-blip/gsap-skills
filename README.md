@@ -83,6 +83,7 @@ Clone this repo and copy the skill folders into the appropriate directory for yo
 | **gsap-react** | React: useGSAP hook, refs, `gsap.context()`, cleanup, SSR |
 | **gsap-performance** | Performance: transforms over layout props, will-change, batching, ScrollTrigger tips |
 | **gsap-frameworks** | Vue, Svelte, etc.: lifecycle, scoping selectors, cleanup on unmount |
+| **cinematic-motion-studio** | Storyboards, character/environment continuity, Hyperframes review, GSAP scene timelines, Remotion composition, Arabic overlays, and MP4 export |
 
 ## Quick reference (for AI agents)
 
@@ -147,6 +148,7 @@ gsap-skills/
     gsap-react/      SKILL.md
     gsap-performance/  SKILL.md
     gsap-frameworks/ SKILL.md
+    cinematic-motion-studio/ SKILL.md
   examples/         # Minimal reference demos (vanilla + React)
 ```
 
